@@ -373,84 +373,84 @@ footer p { margin-bottom: 0.6rem; }
       </div>
     </section>
 
-    <section id="ru-bench" aria-labelledby="ru-bench-h" data-source="2026-11-04_compare.md">
+    <section id="ru-bench" aria-labelledby="ru-bench-h" data-source="2026-11-21_compare.md">
       <div class="wrap">
         <h2 id="ru-bench-h">Бенчмарк: что находит и что пропускает</h2>
-        <p>Детектор проверен на 2000 синтетических текстов; в 400 из них искать нечего. Цифра — доля значений, которые метка закрыла бы целиком. Прогон 4 ноября 2026 года, airlock-pii 0.2.0 и Presidio 2.2.364; файл результатов — <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/results/2026-11-04_compare.md"><code>bench/results/2026-11-04_compare.md</code></a>. Как устроены данные и подсчёт, описано в <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/METHODOLOGY.md">методике</a>.</p>
+        <p>Детектор проверен на 2000 синтетических текстов; в 400 из них искать нечего. Цифра — доля значений, которые метка закрыла бы целиком. Прогон 21 ноября 2026 года, airlock-pii 0.2.1 и Presidio 2.2.364; файл результатов — <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/results/2026-11-21_compare.md"><code>bench/results/2026-11-21_compare.md</code></a>. Как устроены данные и подсчёт, описано в <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/METHODOLOGY.md">методике</a>.</p>
         <p data-gateway-default="airlock_pii_ner">Шлюз по умолчанию работает с русским NER: это вторая строка в каждой карточке. Его можно отключить одной настройкой, и тогда шлюз работает на одних правилах: это первая строка.</p>
         <div class="metrics">
           <div class="metric" data-row="All types, under a span of any type">
             <h3>Все типы данных</h3>
-            <p class="n">значений: 3600</p>
+            <p class="n">значений: 3591</p>
             <dl>
               <div>
                 <dt>Airlock с выключенным NER</dt>
-                <dd data-col="airlock_pii" style="--v:0.934">0,934</dd>
+                <dd data-col="airlock_pii" style="--v:0.924">0,924</dd>
               </div>
               <div class="own">
                 <dt>Airlock по умолчанию: правила и русский NER</dt>
-                <dd data-col="airlock_pii_ner" style="--v:0.955">0,955</dd>
+                <dd data-col="airlock_pii_ner" style="--v:0.945">0,945</dd>
               </div>
               <div>
                 <dt>Presidio без настройки</dt>
-                <dd data-col="presidio_default" style="--v:0.653">0,653</dd>
+                <dd data-col="presidio_default" style="--v:0.655">0,655</dd>
               </div>
               <div>
                 <dt>Presidio с русской моделью</dt>
-                <dd data-col="presidio_ru" style="--v:0.457">0,457</dd>
+                <dd data-col="presidio_ru" style="--v:0.450">0,450</dd>
               </div>
             </dl>
             <p class="caveat"><strong>Оговорка.</strong> По номерам, почте, секретам, документам и адресам результат круговой: значения для теста и проверки, которые их ищут, взяты из одной библиотеки. Presidio под Казахстан не настраивали: типов для ИИН, БИН, секретов, казахстанских документов и почтовых адресов у него нет, поэтому ему засчитано всё, что он закрыл меткой любого типа.</p>
           </div>
           <div class="metric" data-row="PERSON as typed: names the library has on no list">
             <h3>Имена, которых нет в словарях библиотеки</h3>
-            <p class="n">значений: 202</p>
+            <p class="n">значений: 223</p>
             <dl>
               <div>
                 <dt>Airlock с выключенным NER</dt>
-                <dd data-col="airlock_pii" style="--v:0.545">0,545</dd>
+                <dd data-col="airlock_pii" style="--v:0.489">0,489</dd>
               </div>
               <div class="own">
                 <dt>Airlock по умолчанию: правила и русский NER</dt>
-                <dd data-col="airlock_pii_ner" style="--v:0.891">0,891</dd>
+                <dd data-col="airlock_pii_ner" style="--v:0.789">0,789</dd>
               </div>
               <div>
                 <dt>Presidio без настройки</dt>
-                <dd data-col="presidio_default" style="--v:0.609">0,609</dd>
+                <dd data-col="presidio_default" style="--v:0.605">0,605</dd>
               </div>
               <div>
                 <dt>Presidio с русской моделью</dt>
-                <dd data-col="presidio_ru" style="--v:0.673">0,673</dd>
+                <dd data-col="presidio_ru" style="--v:0.619">0,619</dd>
               </div>
             </dl>
-            <p class="caveat"><strong>Оговорка.</strong> Единственная строка по именам, где библиотеку не проверяют по её собственным словарям. По умолчанию, с NER, у Airlock здесь 0,891: больше, чем у обоих вариантов Presidio (0,609 и 0,673). С выключенным NER — 0,545, чуть больше половины: меньше, чем у обоих.</p>
+            <p class="caveat"><strong>Оговорка.</strong> Единственная строка по именам, где библиотеку не проверяют по её собственным словарям. По умолчанию, с NER, у Airlock здесь 0,789: больше, чем у обоих вариантов Presidio (0,605 и 0,619). С выключенным NER — 0,489, чуть меньше половины: меньше, чем у обоих.</p>
           </div>
           <div class="metric" data-row="OCR-like noise: values it touched">
             <h3>Значения, которые задел шум распознавания</h3>
-            <p class="n">значений: 149</p>
+            <p class="n">значений: 154</p>
             <dl>
               <div>
                 <dt>Airlock с выключенным NER</dt>
-                <dd data-col="airlock_pii" style="--v:0.235">0,235</dd>
+                <dd data-col="airlock_pii" style="--v:0.195">0,195</dd>
               </div>
               <div class="own">
                 <dt>Airlock по умолчанию: правила и русский NER</dt>
-                <dd data-col="airlock_pii_ner" style="--v:0.242">0,242</dd>
+                <dd data-col="airlock_pii_ner" style="--v:0.195">0,195</dd>
               </div>
               <div>
                 <dt>Presidio без настройки</dt>
-                <dd data-col="presidio_default" style="--v:0.107">0,107</dd>
+                <dd data-col="presidio_default" style="--v:0.058">0,058</dd>
               </div>
               <div>
                 <dt>Presidio с русской моделью</dt>
-                <dd data-col="presidio_ru" style="--v:0.094">0,094</dd>
+                <dd data-col="presidio_ru" style="--v:0.084">0,084</dd>
               </div>
             </dl>
             <p class="caveat"><strong>Оговорка.</strong> Как после распознавания скана: ноль и буква O, единица и буква l перепутаны, один пробел сломан. С этим не справляется ни один детектор: Airlock находит меньше одного значения из четырёх.</p>
           </div>
           <div class="metric" data-row="As typed: Kazakh in Latin letters">
             <h3>Казахский текст латиницей</h3>
-            <p class="n">значений: 295</p>
+            <p class="n">значений: 286</p>
             <dl>
               <div>
                 <dt>Airlock с выключенным NER</dt>
@@ -462,11 +462,11 @@ footer p { margin-bottom: 0.6rem; }
               </div>
               <div>
                 <dt>Presidio без настройки</dt>
-                <dd data-col="presidio_default" style="--v:0.471">0,471</dd>
+                <dd data-col="presidio_default" style="--v:0.455">0,455</dd>
               </div>
               <div>
                 <dt>Presidio с русской моделью</dt>
-                <dd data-col="presidio_ru" style="--v:0.217">0,217</dd>
+                <dd data-col="presidio_ru" style="--v:0.199">0,199</dd>
               </div>
             </dl>
             <p class="caveat"><strong>Оговорка.</strong> Эта цифра льстит. Тексты для теста писал автор правил, и носитель языка их не проверял. Слова «parol» библиотека пока не знает и пароль после него пропускает. В «Abai dangyly» без номера дома она видит имя человека, а иногда и с номером.</p>
@@ -477,25 +477,25 @@ footer p { margin-bottom: 0.6rem; }
             <dl>
               <div>
                 <dt>Airlock с выключенным NER</dt>
-                <dd data-col="airlock_pii" style="--v:0.015">1,5%</dd>
+                <dd data-col="airlock_pii" style="--v:0.012">1,2%</dd>
               </div>
               <div class="own">
                 <dt>Airlock по умолчанию: правила и русский NER</dt>
-                <dd data-col="airlock_pii_ner" style="--v:0.022">2,2%</dd>
+                <dd data-col="airlock_pii_ner" style="--v:0.020">2,0%</dd>
               </div>
               <div>
                 <dt>Presidio без настройки</dt>
-                <dd data-col="presidio_default" style="--v:0.632">63,2%</dd>
+                <dd data-col="presidio_default" style="--v:0.605">60,5%</dd>
               </div>
               <div>
                 <dt>Presidio с русской моделью</dt>
-                <dd data-col="presidio_ru" style="--v:0.370">37,0%</dd>
+                <dd data-col="presidio_ru" style="--v:0.380">38,0%</dd>
               </div>
             </dl>
             <p class="caveat"><strong>Оговорка.</strong> Доля текстов без данных, в которых детектор всё же нашёл что-то из этих типов. Это тоже шаблоны того же автора: двенадцать цифр без слова «ИИН», номера заказов, улицы в честь людей.</p>
           </div>
         </div>
-        <p>Полные таблицы со всеми типами, срезами и оговорками — в <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/results/2026-11-04_compare.md">файле результатов</a>. Пятый детектор оттуда, набор регулярных выражений без проверок, здесь не показан.</p>
+        <p>Полные таблицы со всеми типами, срезами и оговорками — в <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/results/2026-11-21_compare.md">файле результатов</a>. Пятый детектор оттуда, набор регулярных выражений без проверок, здесь не показан.</p>
       </div>
     </section>
 
@@ -658,84 +658,84 @@ footer p { margin-bottom: 0.6rem; }
       </div>
     </section>
 
-    <section id="kk-bench" aria-labelledby="kk-bench-h" data-source="2026-11-04_compare.md">
+    <section id="kk-bench" aria-labelledby="kk-bench-h" data-source="2026-11-21_compare.md">
       <div class="wrap">
         <h2 id="kk-bench-h">Бенчмарк: нені табады, нені өткізіп алады</h2>
-        <p>Детектор 2000 синтетикалық мәтінде тексерілді; оның 400-інде іздейтін ештеңе жоқ. Көрсеткіш — белгі толық жабатын мәндердің үлесі. Сынақ 2026 жылғы 4 қарашада өткізілді, airlock-pii 0.2.0 және Presidio 2.2.364; нәтижелер файлы — <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/results/2026-11-04_compare.md"><code>bench/results/2026-11-04_compare.md</code></a>. Деректер мен есептеу тәсілі <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/METHODOLOGY.md">әдістемеде</a> сипатталған.</p>
+        <p>Детектор 2000 синтетикалық мәтінде тексерілді; оның 400-інде іздейтін ештеңе жоқ. Көрсеткіш — белгі толық жабатын мәндердің үлесі. Сынақ 2026 жылғы 21 қарашада өткізілді, airlock-pii 0.2.1 және Presidio 2.2.364; нәтижелер файлы — <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/results/2026-11-21_compare.md"><code>bench/results/2026-11-21_compare.md</code></a>. Деректер мен есептеу тәсілі <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/METHODOLOGY.md">әдістемеде</a> сипатталған.</p>
         <p data-gateway-default="airlock_pii_ner">Шлюз әдепкі бойынша орыс тілді NER-мен жұмыс істейді: бұл әр карточкадағы екінші жол. Оны бір баптаумен өшіруге болады, сонда шлюз тек ережелермен жұмыс істейді: бұл бірінші жол.</p>
         <div class="metrics">
           <div class="metric" data-row="All types, under a span of any type">
             <h3>Деректердің барлық түрі</h3>
-            <p class="n">мән саны: 3600</p>
+            <p class="n">мән саны: 3591</p>
             <dl>
               <div>
                 <dt>NER өшірілген Airlock</dt>
-                <dd data-col="airlock_pii" style="--v:0.934">0,934</dd>
+                <dd data-col="airlock_pii" style="--v:0.924">0,924</dd>
               </div>
               <div class="own">
                 <dt>Airlock әдепкі бойынша: ережелер және орыс тілді NER</dt>
-                <dd data-col="airlock_pii_ner" style="--v:0.955">0,955</dd>
+                <dd data-col="airlock_pii_ner" style="--v:0.945">0,945</dd>
               </div>
               <div>
                 <dt>Presidio, баптаусыз</dt>
-                <dd data-col="presidio_default" style="--v:0.653">0,653</dd>
+                <dd data-col="presidio_default" style="--v:0.655">0,655</dd>
               </div>
               <div>
                 <dt>Presidio, орыс тілді модельмен</dt>
-                <dd data-col="presidio_ru" style="--v:0.457">0,457</dd>
+                <dd data-col="presidio_ru" style="--v:0.450">0,450</dd>
               </div>
             </dl>
             <p class="caveat"><strong>Ескертпе.</strong> Нөмірлер, электрондық пошта, құпия деректер, құжаттар және мекенжайлар бойынша нәтиже шеңберлі: сынақ мәндері де, оларды іздейтін тексерулер де бір кітапханадан алынған. Presidio Қазақстанға бапталмаған: онда ЖСН, БСН, құпия деректер, қазақстандық құжаттар және пошталық мекенжайлар үшін түрлер жоқ, сондықтан ол кез келген түрдегі белгімен жапқанның бәрі есепке алынды.</p>
           </div>
           <div class="metric" data-row="PERSON as typed: names the library has on no list">
             <h3>Кітапхана сөздіктерінде жоқ аты-жөндер</h3>
-            <p class="n">мән саны: 202</p>
+            <p class="n">мән саны: 223</p>
             <dl>
               <div>
                 <dt>NER өшірілген Airlock</dt>
-                <dd data-col="airlock_pii" style="--v:0.545">0,545</dd>
+                <dd data-col="airlock_pii" style="--v:0.489">0,489</dd>
               </div>
               <div class="own">
                 <dt>Airlock әдепкі бойынша: ережелер және орыс тілді NER</dt>
-                <dd data-col="airlock_pii_ner" style="--v:0.891">0,891</dd>
+                <dd data-col="airlock_pii_ner" style="--v:0.789">0,789</dd>
               </div>
               <div>
                 <dt>Presidio, баптаусыз</dt>
-                <dd data-col="presidio_default" style="--v:0.609">0,609</dd>
+                <dd data-col="presidio_default" style="--v:0.605">0,605</dd>
               </div>
               <div>
                 <dt>Presidio, орыс тілді модельмен</dt>
-                <dd data-col="presidio_ru" style="--v:0.673">0,673</dd>
+                <dd data-col="presidio_ru" style="--v:0.619">0,619</dd>
               </div>
             </dl>
-            <p class="caveat"><strong>Ескертпе.</strong> Аты-жөндер бойынша кітапхана өз сөздіктерімен тексерілмейтін жалғыз жол. Әдепкі бойынша Airlock NER-мен жұмыс істейді және мұнда 0,891 көрсетеді: бұл Presidio-ның екі нұсқасынан да көп (0,609 және 0,673). NER өшірілгенде 0,545, яғни жартысынан сәл ғана көп: бұл екеуінен де аз.</p>
+            <p class="caveat"><strong>Ескертпе.</strong> Аты-жөндер бойынша кітапхана өз сөздіктерімен тексерілмейтін жалғыз жол. Әдепкі бойынша Airlock NER-мен жұмыс істейді және мұнда 0,789 көрсетеді: бұл Presidio-ның екі нұсқасынан да көп (0,605 және 0,619). NER өшірілгенде 0,489, яғни жартысынан сәл ғана аз: бұл екеуінен де аз.</p>
           </div>
           <div class="metric" data-row="OCR-like noise: values it touched">
             <h3>Мәтінді тану қателері тиген мәндер</h3>
-            <p class="n">мән саны: 149</p>
+            <p class="n">мән саны: 154</p>
             <dl>
               <div>
                 <dt>NER өшірілген Airlock</dt>
-                <dd data-col="airlock_pii" style="--v:0.235">0,235</dd>
+                <dd data-col="airlock_pii" style="--v:0.195">0,195</dd>
               </div>
               <div class="own">
                 <dt>Airlock әдепкі бойынша: ережелер және орыс тілді NER</dt>
-                <dd data-col="airlock_pii_ner" style="--v:0.242">0,242</dd>
+                <dd data-col="airlock_pii_ner" style="--v:0.195">0,195</dd>
               </div>
               <div>
                 <dt>Presidio, баптаусыз</dt>
-                <dd data-col="presidio_default" style="--v:0.107">0,107</dd>
+                <dd data-col="presidio_default" style="--v:0.058">0,058</dd>
               </div>
               <div>
                 <dt>Presidio, орыс тілді модельмен</dt>
-                <dd data-col="presidio_ru" style="--v:0.094">0,094</dd>
+                <dd data-col="presidio_ru" style="--v:0.084">0,084</dd>
               </div>
             </dl>
             <p class="caveat"><strong>Ескертпе.</strong> Сканерленген құжатты танығаннан кейінгідей: нөл мен O әрпі, бір мен l әрпі шатастырылған, бір бос орын бұзылған. Мұны детекторлардың ешқайсысы еңсере алмайды: Airlock мәндердің төрттен біріне жетпейтін бөлігін ғана табады.</p>
           </div>
           <div class="metric" data-row="As typed: Kazakh in Latin letters">
             <h3>Латын әрпімен жазылған қазақша мәтін</h3>
-            <p class="n">мән саны: 295</p>
+            <p class="n">мән саны: 286</p>
             <dl>
               <div>
                 <dt>NER өшірілген Airlock</dt>
@@ -747,11 +747,11 @@ footer p { margin-bottom: 0.6rem; }
               </div>
               <div>
                 <dt>Presidio, баптаусыз</dt>
-                <dd data-col="presidio_default" style="--v:0.471">0,471</dd>
+                <dd data-col="presidio_default" style="--v:0.455">0,455</dd>
               </div>
               <div>
                 <dt>Presidio, орыс тілді модельмен</dt>
-                <dd data-col="presidio_ru" style="--v:0.217">0,217</dd>
+                <dd data-col="presidio_ru" style="--v:0.199">0,199</dd>
               </div>
             </dl>
             <p class="caveat"><strong>Ескертпе.</strong> Бұл сан шындықтан жақсырақ көрінеді. Сынақ мәтіндерін ережелердің авторы жазған, оларды тіл иесі тексермеген. «parol» сөзін кітапхана әзірге білмейді және одан кейінгі құпиясөзді өткізіп алады. «Abai dangyly» тіркесінде үй нөмірі болмаса, ал кейде нөмір болса да, адамның есімін көреді.</p>
@@ -762,25 +762,25 @@ footer p { margin-bottom: 0.6rem; }
             <dl>
               <div>
                 <dt>NER өшірілген Airlock</dt>
-                <dd data-col="airlock_pii" style="--v:0.015">1,5%</dd>
+                <dd data-col="airlock_pii" style="--v:0.012">1,2%</dd>
               </div>
               <div class="own">
                 <dt>Airlock әдепкі бойынша: ережелер және орыс тілді NER</dt>
-                <dd data-col="airlock_pii_ner" style="--v:0.022">2,2%</dd>
+                <dd data-col="airlock_pii_ner" style="--v:0.020">2,0%</dd>
               </div>
               <div>
                 <dt>Presidio, баптаусыз</dt>
-                <dd data-col="presidio_default" style="--v:0.632">63,2%</dd>
+                <dd data-col="presidio_default" style="--v:0.605">60,5%</dd>
               </div>
               <div>
                 <dt>Presidio, орыс тілді модельмен</dt>
-                <dd data-col="presidio_ru" style="--v:0.370">37,0%</dd>
+                <dd data-col="presidio_ru" style="--v:0.380">38,0%</dd>
               </div>
             </dl>
             <p class="caveat"><strong>Ескертпе.</strong> Деректері жоқ мәтіндердің ішінде детектор бәрібір осы түрлердің бірін тапқандарының үлесі. Бұлар да сол автордың үлгілері: «ЖСН» сөзінсіз он екі цифр, тапсырыс нөмірлері, адам есімімен аталған көшелер.</p>
           </div>
         </div>
-        <p>Барлық түрлер, кесінділер және ескертпелер бар толық кестелер — <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/results/2026-11-04_compare.md">нәтижелер файлында</a>. Ондағы бесінші детектор — тексерусіз тұрақты өрнектер жиыны — мұнда көрсетілмеген.</p>
+        <p>Барлық түрлер, кесінділер және ескертпелер бар толық кестелер — <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/results/2026-11-21_compare.md">нәтижелер файлында</a>. Ондағы бесінші детектор — тексерусіз тұрақты өрнектер жиыны — мұнда көрсетілмеген.</p>
       </div>
     </section>
 
@@ -943,84 +943,84 @@ footer p { margin-bottom: 0.6rem; }
       </div>
     </section>
 
-    <section id="en-bench" aria-labelledby="en-bench-h" data-source="2026-11-04_compare.md">
+    <section id="en-bench" aria-labelledby="en-bench-h" data-source="2026-11-21_compare.md">
       <div class="wrap">
         <h2 id="en-bench-h">Benchmark: what it finds and what it misses</h2>
-        <p>The detector was run on 2,000 synthetic texts; 400 of them hold nothing to find. A figure is the share of values that a placeholder would cover whole. Run on 4 November 2026 with airlock-pii 0.2.0 and Presidio 2.2.364; the results file is <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/results/2026-11-04_compare.md"><code>bench/results/2026-11-04_compare.md</code></a>. The <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/METHODOLOGY.md">methodology</a> says how the data and the scoring work.</p>
+        <p>The detector was run on 2,000 synthetic texts; 400 of them hold nothing to find. A figure is the share of values that a placeholder would cover whole. Run on 21 November 2026 with airlock-pii 0.2.1 and Presidio 2.2.364; the results file is <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/results/2026-11-21_compare.md"><code>bench/results/2026-11-21_compare.md</code></a>. The <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/METHODOLOGY.md">methodology</a> says how the data and the scoring work.</p>
         <p data-gateway-default="airlock_pii_ner">By default the gateway runs with the Russian NER: the second line of each card. One setting switches it off, and the gateway then runs on the rules alone: the first line.</p>
         <div class="metrics">
           <div class="metric" data-row="All types, under a span of any type">
             <h3>All types of data</h3>
-            <p class="n">values: 3,600</p>
+            <p class="n">values: 3,591</p>
             <dl>
               <div>
                 <dt>Airlock with the NER off</dt>
-                <dd data-col="airlock_pii" style="--v:0.934">0.934</dd>
+                <dd data-col="airlock_pii" style="--v:0.924">0.924</dd>
               </div>
               <div class="own">
                 <dt>Airlock by default: rules and the Russian NER</dt>
-                <dd data-col="airlock_pii_ner" style="--v:0.955">0.955</dd>
+                <dd data-col="airlock_pii_ner" style="--v:0.945">0.945</dd>
               </div>
               <div>
                 <dt>Presidio, out of the box</dt>
-                <dd data-col="presidio_default" style="--v:0.653">0.653</dd>
+                <dd data-col="presidio_default" style="--v:0.655">0.655</dd>
               </div>
               <div>
                 <dt>Presidio with a Russian model</dt>
-                <dd data-col="presidio_ru" style="--v:0.457">0.457</dd>
+                <dd data-col="presidio_ru" style="--v:0.450">0.450</dd>
               </div>
             </dl>
             <p class="caveat"><strong>Caveat.</strong> For numbers, e-mail, secrets, documents and addresses the result is circular: the test values and the checks that look for them come from the same library. Presidio was not tuned for Kazakhstan: it has no type for an IIN, a BIN, a secret, a Kazakhstan document or a postal address, so it is credited with everything it covered under a span of any type.</p>
           </div>
           <div class="metric" data-row="PERSON as typed: names the library has on no list">
             <h3>Names the library has on no list</h3>
-            <p class="n">values: 202</p>
+            <p class="n">values: 223</p>
             <dl>
               <div>
                 <dt>Airlock with the NER off</dt>
-                <dd data-col="airlock_pii" style="--v:0.545">0.545</dd>
+                <dd data-col="airlock_pii" style="--v:0.489">0.489</dd>
               </div>
               <div class="own">
                 <dt>Airlock by default: rules and the Russian NER</dt>
-                <dd data-col="airlock_pii_ner" style="--v:0.891">0.891</dd>
+                <dd data-col="airlock_pii_ner" style="--v:0.789">0.789</dd>
               </div>
               <div>
                 <dt>Presidio, out of the box</dt>
-                <dd data-col="presidio_default" style="--v:0.609">0.609</dd>
+                <dd data-col="presidio_default" style="--v:0.605">0.605</dd>
               </div>
               <div>
                 <dt>Presidio with a Russian model</dt>
-                <dd data-col="presidio_ru" style="--v:0.673">0.673</dd>
+                <dd data-col="presidio_ru" style="--v:0.619">0.619</dd>
               </div>
             </dl>
-            <p class="caveat"><strong>Caveat.</strong> The one row for names that does not grade the library on its own lists. By default, with the NER, Airlock scores 0.891 here: more than either Presidio configuration (0.609 and 0.673). With the NER off it scores 0.545, just over half: less than either.</p>
+            <p class="caveat"><strong>Caveat.</strong> The one row for names that does not grade the library on its own lists. By default, with the NER, Airlock scores 0.789 here: more than either Presidio configuration (0.605 and 0.619). With the NER off it scores 0.489, just under half: less than either.</p>
           </div>
           <div class="metric" data-row="OCR-like noise: values it touched">
             <h3>Values touched by OCR-like noise</h3>
-            <p class="n">values: 149</p>
+            <p class="n">values: 154</p>
             <dl>
               <div>
                 <dt>Airlock with the NER off</dt>
-                <dd data-col="airlock_pii" style="--v:0.235">0.235</dd>
+                <dd data-col="airlock_pii" style="--v:0.195">0.195</dd>
               </div>
               <div class="own">
                 <dt>Airlock by default: rules and the Russian NER</dt>
-                <dd data-col="airlock_pii_ner" style="--v:0.242">0.242</dd>
+                <dd data-col="airlock_pii_ner" style="--v:0.195">0.195</dd>
               </div>
               <div>
                 <dt>Presidio, out of the box</dt>
-                <dd data-col="presidio_default" style="--v:0.107">0.107</dd>
+                <dd data-col="presidio_default" style="--v:0.058">0.058</dd>
               </div>
               <div>
                 <dt>Presidio with a Russian model</dt>
-                <dd data-col="presidio_ru" style="--v:0.094">0.094</dd>
+                <dd data-col="presidio_ru" style="--v:0.084">0.084</dd>
               </div>
             </dl>
             <p class="caveat"><strong>Caveat.</strong> As after OCR of a scan: a zero and the letter O, a one and the letter l swapped, one space broken. No detector copes: Airlock finds fewer than one value in four.</p>
           </div>
           <div class="metric" data-row="As typed: Kazakh in Latin letters">
             <h3>Kazakh in Latin letters</h3>
-            <p class="n">values: 295</p>
+            <p class="n">values: 286</p>
             <dl>
               <div>
                 <dt>Airlock with the NER off</dt>
@@ -1032,11 +1032,11 @@ footer p { margin-bottom: 0.6rem; }
               </div>
               <div>
                 <dt>Presidio, out of the box</dt>
-                <dd data-col="presidio_default" style="--v:0.471">0.471</dd>
+                <dd data-col="presidio_default" style="--v:0.455">0.455</dd>
               </div>
               <div>
                 <dt>Presidio with a Russian model</dt>
-                <dd data-col="presidio_ru" style="--v:0.217">0.217</dd>
+                <dd data-col="presidio_ru" style="--v:0.199">0.199</dd>
               </div>
             </dl>
             <p class="caveat"><strong>Caveat.</strong> This figure flatters. The test texts were written by the author of the rules, and no native speaker has checked them. The library does not know the word “parol” yet and misses a password after it. In “Abai dangyly” it reads a person's name when no house number follows, and sometimes even when one does.</p>
@@ -1047,25 +1047,25 @@ footer p { margin-bottom: 0.6rem; }
             <dl>
               <div>
                 <dt>Airlock with the NER off</dt>
-                <dd data-col="airlock_pii" style="--v:0.015">1.5%</dd>
+                <dd data-col="airlock_pii" style="--v:0.012">1.2%</dd>
               </div>
               <div class="own">
                 <dt>Airlock by default: rules and the Russian NER</dt>
-                <dd data-col="airlock_pii_ner" style="--v:0.022">2.2%</dd>
+                <dd data-col="airlock_pii_ner" style="--v:0.020">2.0%</dd>
               </div>
               <div>
                 <dt>Presidio, out of the box</dt>
-                <dd data-col="presidio_default" style="--v:0.632">63.2%</dd>
+                <dd data-col="presidio_default" style="--v:0.605">60.5%</dd>
               </div>
               <div>
                 <dt>Presidio with a Russian model</dt>
-                <dd data-col="presidio_ru" style="--v:0.370">37.0%</dd>
+                <dd data-col="presidio_ru" style="--v:0.380">38.0%</dd>
               </div>
             </dl>
             <p class="caveat"><strong>Caveat.</strong> The share of texts with nothing to find in which a detector still reported one of these types. These too are templates by the same author: twelve digits without the word “IIN”, order numbers, streets named after people.</p>
           </div>
         </div>
-        <p>The full tables, with every type, the slices and the notes, are in the <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/results/2026-11-04_compare.md">results file</a>. Its fifth detector, a set of regular expressions with no checks, is not shown here.</p>
+        <p>The full tables, with every type, the slices and the notes, are in the <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/results/2026-11-21_compare.md">results file</a>. Its fifth detector, a set of regular expressions with no checks, is not shown here.</p>
       </div>
     </section>
 
