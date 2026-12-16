@@ -373,10 +373,10 @@ footer p { margin-bottom: 0.6rem; }
       </div>
     </section>
 
-    <section id="ru-bench" aria-labelledby="ru-bench-h" data-source="2026-11-22_compare.md">
+    <section id="ru-bench" aria-labelledby="ru-bench-h" data-source="2026-12-09_compare.md">
       <div class="wrap">
         <h2 id="ru-bench-h">Бенчмарк: что находит и что пропускает</h2>
-        <p>Детектор проверен на 2000 синтетических текстов; в 400 из них искать нечего. Цифра — доля значений, которые метка закрыла бы целиком. Прогон 22 ноября 2026 года, airlock-pii 0.2.2 и Presidio 2.2.364; файл результатов — <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/results/2026-11-22_compare.md"><code>bench/results/2026-11-22_compare.md</code></a>. Как устроены данные и подсчёт, описано в <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/METHODOLOGY.md">методике</a>.</p>
+        <p>Детектор проверен на 2000 синтетических текстов; в 400 из них искать нечего. Цифра — доля значений, которые метка закрыла бы целиком. Прогон 9 декабря 2026 года, airlock-pii 0.2.3 и Presidio 2.2.364; файл результатов — <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/results/2026-12-09_compare.md"><code>bench/results/2026-12-09_compare.md</code></a>. Как устроены данные и подсчёт, описано в <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/METHODOLOGY.md">методике</a>.</p>
         <p data-gateway-default="airlock_pii_ner">Шлюз по умолчанию работает с русским NER: это вторая строка в каждой карточке. Его можно отключить одной настройкой, и тогда шлюз работает на одних правилах: это первая строка.</p>
         <div class="metrics">
           <div class="metric" data-row="All types, under a span of any type">
@@ -469,7 +469,7 @@ footer p { margin-bottom: 0.6rem; }
                 <dd data-col="presidio_ru" style="--v:0.206">0,206</dd>
               </div>
             </dl>
-            <p class="caveat"><strong>Оговорка.</strong> Эта цифра льстит. Тексты для теста писал автор правил, и носитель языка их не проверял. Слова «parol» библиотека пока не знает и пароль после него пропускает. В «Abai dangyly» без номера дома она видит имя человека, а иногда и с номером.</p>
+            <p class="caveat"><strong>Оговорка.</strong> Эта цифра льстит. Тексты для теста писал автор правил, и носитель языка их не проверял. Слова «parol» библиотека пока не знает и пароль после него пропускает.</p>
           </div>
           <div class="metric" data-row="Negatives with a false positive">
             <h3>Ложные срабатывания</h3>
@@ -477,11 +477,11 @@ footer p { margin-bottom: 0.6rem; }
             <dl>
               <div>
                 <dt>Airlock с выключенным NER</dt>
-                <dd data-col="airlock_pii" style="--v:0.012">1,2%</dd>
+                <dd data-col="airlock_pii" style="--v:0.005">0,5%</dd>
               </div>
               <div class="own">
                 <dt>Airlock по умолчанию: правила и русский NER</dt>
-                <dd data-col="airlock_pii_ner" style="--v:0.020">2,0%</dd>
+                <dd data-col="airlock_pii_ner" style="--v:0.012">1,2%</dd>
               </div>
               <div>
                 <dt>Presidio без настройки</dt>
@@ -495,7 +495,7 @@ footer p { margin-bottom: 0.6rem; }
             <p class="caveat"><strong>Оговорка.</strong> Доля текстов без данных, в которых детектор всё же нашёл что-то из этих типов. Это тоже шаблоны того же автора: двенадцать цифр без слова «ИИН», номера заказов, улицы в честь людей.</p>
           </div>
         </div>
-        <p>Полные таблицы со всеми типами, срезами и оговорками — в <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/results/2026-11-22_compare.md">файле результатов</a>. Пятый детектор оттуда, набор регулярных выражений без проверок, здесь не показан.</p>
+        <p>Полные таблицы со всеми типами, срезами и оговорками — в <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/results/2026-12-09_compare.md">файле результатов</a>. Пятый детектор оттуда, набор регулярных выражений без проверок, здесь не показан.</p>
       </div>
     </section>
 
@@ -658,10 +658,10 @@ footer p { margin-bottom: 0.6rem; }
       </div>
     </section>
 
-    <section id="kk-bench" aria-labelledby="kk-bench-h" data-source="2026-11-22_compare.md">
+    <section id="kk-bench" aria-labelledby="kk-bench-h" data-source="2026-12-09_compare.md">
       <div class="wrap">
         <h2 id="kk-bench-h">Бенчмарк: нені табады, нені өткізіп алады</h2>
-        <p>Детектор 2000 синтетикалық мәтінде тексерілді; оның 400-інде іздейтін ештеңе жоқ. Көрсеткіш — белгі толық жабатын мәндердің үлесі. Сынақ 2026 жылғы 22 қарашада өткізілді, airlock-pii 0.2.2 және Presidio 2.2.364; нәтижелер файлы — <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/results/2026-11-22_compare.md"><code>bench/results/2026-11-22_compare.md</code></a>. Деректер мен есептеу тәсілі <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/METHODOLOGY.md">әдістемеде</a> сипатталған.</p>
+        <p>Детектор 2000 синтетикалық мәтінде тексерілді; оның 400-інде іздейтін ештеңе жоқ. Көрсеткіш — белгі толық жабатын мәндердің үлесі. Сынақ 2026 жылғы 9 желтоқсанда өткізілді, airlock-pii 0.2.3 және Presidio 2.2.364; нәтижелер файлы — <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/results/2026-12-09_compare.md"><code>bench/results/2026-12-09_compare.md</code></a>. Деректер мен есептеу тәсілі <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/METHODOLOGY.md">әдістемеде</a> сипатталған.</p>
         <p data-gateway-default="airlock_pii_ner">Шлюз әдепкі бойынша орыс тілді NER-мен жұмыс істейді: бұл әр карточкадағы екінші жол. Оны бір баптаумен өшіруге болады, сонда шлюз тек ережелермен жұмыс істейді: бұл бірінші жол.</p>
         <div class="metrics">
           <div class="metric" data-row="All types, under a span of any type">
@@ -754,7 +754,7 @@ footer p { margin-bottom: 0.6rem; }
                 <dd data-col="presidio_ru" style="--v:0.206">0,206</dd>
               </div>
             </dl>
-            <p class="caveat"><strong>Ескертпе.</strong> Бұл сан шындықтан жақсырақ көрінеді. Сынақ мәтіндерін ережелердің авторы жазған, оларды тіл иесі тексермеген. «parol» сөзін кітапхана әзірге білмейді және одан кейінгі құпиясөзді өткізіп алады. «Abai dangyly» тіркесінде үй нөмірі болмаса, ал кейде нөмір болса да, адамның есімін көреді.</p>
+            <p class="caveat"><strong>Ескертпе.</strong> Бұл сан шындықтан жақсырақ көрінеді. Сынақ мәтіндерін ережелердің авторы жазған, оларды тіл иесі тексермеген. «parol» сөзін кітапхана әзірге білмейді және одан кейінгі құпиясөзді өткізіп алады.</p>
           </div>
           <div class="metric" data-row="Negatives with a false positive">
             <h3>Жалған дабылдар</h3>
@@ -762,11 +762,11 @@ footer p { margin-bottom: 0.6rem; }
             <dl>
               <div>
                 <dt>NER өшірілген Airlock</dt>
-                <dd data-col="airlock_pii" style="--v:0.012">1,2%</dd>
+                <dd data-col="airlock_pii" style="--v:0.005">0,5%</dd>
               </div>
               <div class="own">
                 <dt>Airlock әдепкі бойынша: ережелер және орыс тілді NER</dt>
-                <dd data-col="airlock_pii_ner" style="--v:0.020">2,0%</dd>
+                <dd data-col="airlock_pii_ner" style="--v:0.012">1,2%</dd>
               </div>
               <div>
                 <dt>Presidio, баптаусыз</dt>
@@ -780,7 +780,7 @@ footer p { margin-bottom: 0.6rem; }
             <p class="caveat"><strong>Ескертпе.</strong> Деректері жоқ мәтіндердің ішінде детектор бәрібір осы түрлердің бірін тапқандарының үлесі. Бұлар да сол автордың үлгілері: «ЖСН» сөзінсіз он екі цифр, тапсырыс нөмірлері, адам есімімен аталған көшелер.</p>
           </div>
         </div>
-        <p>Барлық түрлер, кесінділер және ескертпелер бар толық кестелер — <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/results/2026-11-22_compare.md">нәтижелер файлында</a>. Ондағы бесінші детектор — тексерусіз тұрақты өрнектер жиыны — мұнда көрсетілмеген.</p>
+        <p>Барлық түрлер, кесінділер және ескертпелер бар толық кестелер — <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/results/2026-12-09_compare.md">нәтижелер файлында</a>. Ондағы бесінші детектор — тексерусіз тұрақты өрнектер жиыны — мұнда көрсетілмеген.</p>
       </div>
     </section>
 
@@ -943,10 +943,10 @@ footer p { margin-bottom: 0.6rem; }
       </div>
     </section>
 
-    <section id="en-bench" aria-labelledby="en-bench-h" data-source="2026-11-22_compare.md">
+    <section id="en-bench" aria-labelledby="en-bench-h" data-source="2026-12-09_compare.md">
       <div class="wrap">
         <h2 id="en-bench-h">Benchmark: what it finds and what it misses</h2>
-        <p>The detector was run on 2,000 synthetic texts; 400 of them hold nothing to find. A figure is the share of values that a placeholder would cover whole. Run on 22 November 2026 with airlock-pii 0.2.2 and Presidio 2.2.364; the results file is <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/results/2026-11-22_compare.md"><code>bench/results/2026-11-22_compare.md</code></a>. The <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/METHODOLOGY.md">methodology</a> says how the data and the scoring work.</p>
+        <p>The detector was run on 2,000 synthetic texts; 400 of them hold nothing to find. A figure is the share of values that a placeholder would cover whole. Run on 9 December 2026 with airlock-pii 0.2.3 and Presidio 2.2.364; the results file is <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/results/2026-12-09_compare.md"><code>bench/results/2026-12-09_compare.md</code></a>. The <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/METHODOLOGY.md">methodology</a> says how the data and the scoring work.</p>
         <p data-gateway-default="airlock_pii_ner">By default the gateway runs with the Russian NER: the second line of each card. One setting switches it off, and the gateway then runs on the rules alone: the first line.</p>
         <div class="metrics">
           <div class="metric" data-row="All types, under a span of any type">
@@ -1039,7 +1039,7 @@ footer p { margin-bottom: 0.6rem; }
                 <dd data-col="presidio_ru" style="--v:0.206">0.206</dd>
               </div>
             </dl>
-            <p class="caveat"><strong>Caveat.</strong> This figure flatters. The test texts were written by the author of the rules, and no native speaker has checked them. The library does not know the word “parol” yet and misses a password after it. In “Abai dangyly” it reads a person's name when no house number follows, and sometimes even when one does.</p>
+            <p class="caveat"><strong>Caveat.</strong> This figure flatters. The test texts were written by the author of the rules, and no native speaker has checked them. The library does not know the word “parol” yet and misses a password after it.</p>
           </div>
           <div class="metric" data-row="Negatives with a false positive">
             <h3>False positives</h3>
@@ -1047,11 +1047,11 @@ footer p { margin-bottom: 0.6rem; }
             <dl>
               <div>
                 <dt>Airlock with the NER off</dt>
-                <dd data-col="airlock_pii" style="--v:0.012">1.2%</dd>
+                <dd data-col="airlock_pii" style="--v:0.005">0.5%</dd>
               </div>
               <div class="own">
                 <dt>Airlock by default: rules and the Russian NER</dt>
-                <dd data-col="airlock_pii_ner" style="--v:0.020">2.0%</dd>
+                <dd data-col="airlock_pii_ner" style="--v:0.012">1.2%</dd>
               </div>
               <div>
                 <dt>Presidio, out of the box</dt>
@@ -1065,7 +1065,7 @@ footer p { margin-bottom: 0.6rem; }
             <p class="caveat"><strong>Caveat.</strong> The share of texts with nothing to find in which a detector still reported one of these types. These too are templates by the same author: twelve digits without the word “IIN”, order numbers, streets named after people.</p>
           </div>
         </div>
-        <p>The full tables, with every type, the slices and the notes, are in the <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/results/2026-11-22_compare.md">results file</a>. Its fifth detector, a set of regular expressions with no checks, is not shown here.</p>
+        <p>The full tables, with every type, the slices and the notes, are in the <a href="https://github.com/airlockteam/airlock-pii/blob/main/bench/results/2026-12-09_compare.md">results file</a>. Its fifth detector, a set of regular expressions with no checks, is not shown here.</p>
       </div>
     </section>
 
